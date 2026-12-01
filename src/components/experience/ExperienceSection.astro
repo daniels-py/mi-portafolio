@@ -1,0 +1,172 @@
+---
+/**
+ * Sección de Experiencia laboral con diseño editorial de línea de tiempo:
+ * timeline vertical con nodos, tarjetas limpias con resumen de impacto,
+ * funciones escaneables en 2 columnas y chips de enfoque técnico.
+ */
+import SectionHeading from '../SectionHeading.astro';
+import SkillIcon from '../skills/SkillIcon.astro';
+import { resolveTechMeta } from '../../data/projects';
+import { experiences, type ExperienceItem } from '../../data/experience';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  items?: ExperienceItem[];
+}
+
+const {
+  id = 'experiencia',
+  eyebrow = '02 · Experiencia',
+  title = 'Experiencia laboral',
+  subtitle = 'Donde he aplicado ingeniería, soporte técnico y resolución real de problemas.',
+  items = experiences,
+} = Astro.props;
+---
+
+<section id={id} class="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-16">
+  <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
+
+  <div class="relative pl-7 sm:pl-10">
+    <!-- Línea vertical de tiempo con degradado sutil -->
+    <span
+      class="pointer-events-none absolute top-3 bottom-3 left-[7px] sm:left-[9px] w-px bg-gradient-to-b from-blue-500/70 via-white/15 to-transparent"
+      aria-hidden="true"
+    ></span>
+
+    <div class="space-y-8">
+      {items.map((item) => (
+        <article class="exp-card group relative rounded-2xl bg-[#121214] p-6 sm:p-8 ring-1 ring-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-300 hover:ring-white/[0.14]">
+          <!-- Resplandor azul discreto en hover -->
+          <span class="exp-glow" aria-hidden="true"></span>
+
+          <!-- Nodo sobre la línea de tiempo -->
+          <span
+            class:list={[
+              'pointer-events-none absolute top-8 -left-[27px] sm:-left-[37px] h-3.5 w-3.5 rounded-full ring-4',
+              item.current
+                ? 'bg-blue-400 ring-blue-500/20 shadow-[0_0_14px_rgba(96,165,250,0.85)]'
+                : 'bg-zinc-600 ring-zinc-900 group-hover:bg-blue-400/80 transition',
+            ]}
+            aria-hidden="true"
+          ></span>
+
+          <div class="relative z-10 space-y-6">
+            <!-- Cabecera: Cargo, empresa y periodo -->
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div class="space-y-1">
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  {item.role}
+                </h3>
+                <p class="text-sm font-medium text-blue-400/95">
+                  {item.company}
+                </p>
+              </div>
+
+              <div class="inline-flex w-fit items-center gap-2 rounded-full bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-gray-300 ring-1 ring-white/[0.08]">
+                <span class="tabular-nums text-white/90">{item.period}</span>
+                <span class="text-white/25" aria-hidden="true">·</span>
+                <span class="text-gray-400">{item.duration}</span>
+              </div>
+            </div>
+
+            <!-- Resumen de impacto -->
+            <p class="max-w-3xl text-sm sm:text-[15px] font-light leading-relaxed text-gray-300">
+              {item.summary}
+            </p>
+
+            <!-- Funciones en cuadrícula escaneable -->
+            <ul class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {item.functions.map((fn) => (
+                <li class="rounded-xl bg-white/[0.025] p-4 ring-1 ring-white/[0.04] transition duration-200 hover:bg-white/[0.045]">
+                  <p class="text-sm font-medium text-white">{fn.label}</p>
+                  <p class="mt-1 text-xs sm:text-[13px] font-light leading-relaxed text-gray-400">
+                    {fn.detail}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Íconos del stack y áreas clave -->
+            {(item.stack.length > 0 || (item.tags && item.tags.length > 0)) && (
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                {item.stack.length > 0 && (
+                  <ul class="flex flex-wrap items-center gap-2.5" aria-label="Herramientas utilizadas">
+                    {item.stack.map((icon) => {
+                      const tech = resolveTechMeta(icon);
+                      return (
+                        <li
+                          class="exp-tech group/tech relative flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition duration-200 hover:-translate-y-1 hover:bg-white/[0.09]"
+                          style={`--glow:${tech.glow}`}
+                          title={tech.name}
+                        >
+                          <span class="exp-tech-glow" aria-hidden="true"></span>
+                          <SkillIcon name={tech.icon} glow={tech.glow} size={28} class="exp-tech-svg" />
+                          <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900/95 px-2.5 py-1 text-xs font-medium text-gray-100 opacity-0 shadow-lg transition duration-150 group-hover/tech:opacity-100">
+                            {tech.name}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+
+                {item.tags && item.tags.length > 0 && (
+                  <div class="flex flex-wrap items-center gap-2">
+                    {item.tags.map((tag) => (
+                      <span class="rounded-lg bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium tracking-wide text-gray-300 ring-1 ring-white/[0.06]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-card {
+    overflow: visible;
+  }
+  .exp-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(55% 80% at 95% 0%, rgba(59, 130, 246, 0.14), transparent 70%);
+    transition: opacity 0.35s ease;
+  }
+  .exp-card:hover .exp-glow {
+    opacity: 1;
+  }
+  .exp-tech :global(.exp-tech-svg) {
+    transform: scale(1.42);
+    transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+  .exp-tech:hover :global(.exp-tech-svg) {
+    transform: scale(1.58);
+  }
+  .exp-tech-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    opacity: 0;
+    background: radial-gradient(circle, rgb(var(--glow) / 0.32), transparent 70%);
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .exp-tech:hover .exp-tech-glow {
+    opacity: 1;
+  }
+  .exp-tech:hover {
+    box-shadow: 0 0 18px rgb(var(--glow) / 0.24);
+  }
+</style>

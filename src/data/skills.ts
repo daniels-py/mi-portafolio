@@ -27,6 +27,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "HTML & CSS", tag: "Web", description: "Estructura y diseño web", glow: "249 115 22", icon: "html-css" },
       { name: "Kotlin", tag: "Lenguaje", description: "Apps Android modernas", glow: "160 90 255", icon: "kotlin" },
       { name: "Django", tag: "Framework", description: "Apps web con Python", glow: "52 190 140", icon: "django" },
+      { name: "Spring Boot", tag: "Framework", description: "Backend en Java", glow: "109 179 63", icon: "springboot" },
+      { name: "Liferay", tag: "DXP", description: "Portales empresariales", glow: "11 95 255", icon: "liferay" },
       { name: "Flutter", tag: "Framework", description: "Apps para iOS y Android", glow: "56 189 248", icon: "flutter" },
     ],
   },
@@ -52,6 +54,7 @@ export const skillCategories: SkillCategory[] = [
     title: "Sistemas y APIs",
     skills: [
       { name: "Linux", tag: "Sistema", description: "Domina la terminal", glow: "245 158 11", icon: "linux" },
+      { name: "Windows", tag: "Sistema", description: "Soporte y configuración", glow: "14 165 233", icon: "windows" },
       { name: "macOS", tag: "Sistema", description: "Entorno Unix y desarrollo", glow: "226 232 240", icon: "macos" },
       { name: "Postman", tag: "APIs", description: "Testing y diseño de APIs", glow: "249 115 22", icon: "postman" },
     ],

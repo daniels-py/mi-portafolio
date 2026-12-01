@@ -55,7 +55,7 @@ export const featuredProject: Project = {
   description:
     'Aplicación web y API REST desarrollada con Django y PostgreSQL para administrar el inventario de equipos tecnológicos, el control de préstamos a usuarios (aprendices e instructores), el registro de sanciones y el historial de movimientos. Incluye autenticación segura con JWT para integración con aplicaciones móviles (Flutter) y carga masiva mediante archivos Excel.',
   toolsLabel: 'Tecnologías utilizadas:',
-  stack: ['python', 'django', 'postgresql', 'flutter', 'javascript', 'html-css', 'postman', 'git', 'chatgpt', 'jwt', 'excel'],
+  stack: ['python', 'django', 'postgresql', 'flutter', 'javascript', 'html-css', 'postman', 'git', 'chatgpt', 'jwt', 'excel', 'visual-studio-code', 'android-studio'],
   media: [
     {
       type: 'image',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     description:
       'App Android que escucha las notificaciones bancarias para anunciar en voz alta pagos recibidos por Nequi y Bre-B y guardar su historial local, evitando revisar el celular en cada venta. Incorpora protección anti-estafas: valida únicamente apps oficiales, bloquea solicitudes, pendientes o egresos, evita duplicados y distingue pagos por llave Bre-B.',
     toolsLabel: 'Tecnologías utilizadas:',
-    stack: ['kotlin', 'android-studio', 'sqlite', 'git', 'linux', 'claude', 'gemini'],
+    stack: ['kotlin', 'android-studio', 'sqlite', 'git', 'linux', 'docker', 'claude', 'gemini'],
     frame: 'phone',
     media: [
       {

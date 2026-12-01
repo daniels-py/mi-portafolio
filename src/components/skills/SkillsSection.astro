@@ -9,10 +9,12 @@
  */
 import SkillGroup from './SkillGroup.astro';
 import SkillCard from './SkillCard.astro';
+import SectionHeading from '../SectionHeading.astro';
 import { skillCategories } from '../../data/skills';
 
 interface Props {
   id?: string;
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   /** Filtra por título de categoría */
@@ -27,6 +29,7 @@ interface Props {
 
 const {
   id = 'habilidades',
+  eyebrow,
   title = 'Habilidades y tecnologías',
   subtitle = 'Lenguajes, herramientas y cursos con los que construyo mis proyectos.',
   only,
@@ -42,16 +45,13 @@ const categories = only
 const allSkills = categories.flatMap((c) => c.skills);
 ---
 
-<section id={id} class:list={['mx-auto w-full max-w-5xl scroll-mt-20 px-5', size === 'sm' || variant === 'icons' ? 'py-16' : 'py-24']}>
-  <header class="mb-12 text-center" data-reveal>
-    <h2 class="text-4xl font-bold tracking-tight">{title}</h2>
-    {subtitle && <p class="mx-auto mt-3 max-w-xl text-gray-300">{subtitle}</p>}
-  </header>
+<section id={id} class="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-16">
+  <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
 
   {grouped ? (
     categories.map((c) => <SkillGroup title={c.title} skills={c.skills} size={size} variant={variant} />)
   ) : (
-    <div class="mx-auto grid max-w-4xl grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-center gap-4 sm:gap-5">
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] justify-items-start gap-4 sm:gap-5">
       {allSkills.map((skill) => <SkillCard {...skill} size={size} variant={variant} />)}
     </div>
   )}
