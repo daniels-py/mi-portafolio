@@ -12,6 +12,11 @@ export interface ProjectMedia {
 export interface Project {
   name: string;
   tag?: string;
+  /** Estado destacado opcional (ej. Activo con punto pulsante) */
+  status?: {
+    label: string;
+    active?: boolean;
+  };
   /** Porcentaje de avance del proyecto (0 a 100) */
   progress?: number;
   /** Etiqueta de estado sobre la barra de progreso (por defecto "En desarrollo") */
@@ -49,7 +54,7 @@ export function resolveTechMeta(icon: IconName) {
 
 export const featuredProject: Project = {
   name: 'Sistema de Gestión de Inventario y Préstamos (ICED)',
-  tag: 'Aplicación web · API REST',
+  tag: 'Proyecto de grado · Web & API REST',
   progress: 100,
   progressLabel: 'Completado',
   description:
@@ -70,11 +75,12 @@ export const featuredProject: Project = {
 export const projects: Project[] = [
   {
     name: 'Aris',
-    tag: 'App Android · En desarrollo',
+    tag: 'Proyecto actual · MVP en ejecución y pruebas',
+    status: { label: 'Activo', active: true },
     progress: 75,
-    progressLabel: 'En desarrollo',
+    progressLabel: 'MVP en pruebas',
     description:
-      'App Android que escucha las notificaciones bancarias para anunciar en voz alta pagos recibidos por Nequi y Bre-B y guardar su historial local, evitando revisar el celular en cada venta. Incorpora protección anti-estafas: valida únicamente apps oficiales, bloquea solicitudes, pendientes o egresos, evita duplicados y distingue pagos por llave Bre-B.',
+      'App Android fácil de usar y accesible para cada comerciante pequeño y mediano: no pide credenciales bancarias y escucha únicamente notificaciones oficiales de Nequi y Bre-B para anunciar pagos por voz y guardar un historial local seguro. Su capa anti-estafas bloquea solicitudes falsas, pendientes, egresos o duplicados, con la proyección de impulsar una mayor conexión y confianza en los medios de pago digitales.',
     toolsLabel: 'Tecnologías utilizadas:',
     stack: ['kotlin', 'android-studio', 'sqlite', 'git', 'linux', 'docker', 'claude', 'gemini'],
     frame: 'phone',
